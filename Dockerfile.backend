@@ -1,0 +1,8 @@
+FROM python:3.11-slim
+WORKDIR /app
+COPY backend/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY backend/*.py .
+RUN ls -la /app/ && python -c "import ast; ast.parse(open('main.py').read()); print('main.py parses OK')"
+EXPOSE 8001
+CMD ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8001"]
